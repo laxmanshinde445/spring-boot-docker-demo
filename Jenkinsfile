@@ -16,27 +16,37 @@ pipeline {
             }
         }
 
+        stage('Check Java and Maven') {
+            steps {
+                sh 'java -version'
+                sh 'mvn -version'
+            }
+        }
+
         stage('Maven Build') {
             steps {
-                bat 'mvn -B clean package'
+                echo 'Building Spring Boot application'
+                sh 'mvn clean package'
             }
         }
 
         stage('Docker Build') {
             steps {
-                bat 'docker build -t user-service:1.0 .'
+                echo 'Building Docker image'
+                sh 'docker build -t user-service:1.0 .'
             }
         }
 
         stage('Docker Compose Deploy') {
             steps {
-                bat 'docker compose up -d --force-recreate'
+                echo 'Starting application and MySQL containers'
+                sh 'docker compose up -d --force-recreate'
             }
         }
 
         stage('Verify Containers') {
             steps {
-                bat 'docker compose ps'
+                sh 'docker compose ps'
             }
         }
     }
