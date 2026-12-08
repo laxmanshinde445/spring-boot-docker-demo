@@ -40,13 +40,13 @@ pipeline {
         stage('Docker Compose Deploy') {
             steps {
                 echo 'Starting application and MySQL containers'
-                sh 'docker compose up -d --force-recreate'
+                sh 'docker-compose up -d --force-recreate'
             }
         }
 
         stage('Verify Containers') {
             steps {
-                sh 'docker compose ps'
+                sh 'docker-compose ps'
             }
         }
     }
